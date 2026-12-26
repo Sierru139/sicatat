@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18794e">
+  <title>SiCatat UMKM — Catatan Keuangan Usaha</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SiCatat UMKM - Dashboard" data-view-link="dashboard">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-copy"><strong>SiCatat</strong><small>UMKM</small></span>
+      </a>
+
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-link active" type="button" data-view-link="dashboard"><span aria-hidden="true">⌂</span>Dashboard</button>
+        <button class="nav-link" type="button" data-view-link="income"><span aria-hidden="true">↙</span>Tambah Pemasukan</button>
+        <button class="nav-link" type="button" data-view-link="expense"><span aria-hidden="true">↗</span>Tambah Pengeluaran</button>
+        <button class="nav-link" type="button" data-view-link="history"><span aria-hidden="true">▤</span>Riwayat Transaksi</button>
+        <button class="nav-link" type="button" data-view-link="reports"><span aria-hidden="true">▥</span>Rekap Keuangan</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✦</span>
+        <strong>Usaha makin tertata</strong>
+        <p>Catat setiap transaksi agar kondisi keuangan usaha selalu terpantau.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span>Data tersimpan di perangkat ini</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" id="menu-toggle">☰</button>
+        <div class="breadcrumb"><span>SiCatat UMKM</span><span class="crumb-divider">/</span><strong id="page-name">Dashboard</strong></div>
+        <div class="topbar-date" id="today-label"></div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="view-dashboard" aria-labelledby="dashboard-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">DASHBOARD USAHA</p>
+              <h1 id="dashboard-title">Selamat Datang di SiCatat UMKM</h1>
+              <p class="subtitle">Kelola pemasukan dan pengeluaran usaha Anda dengan lebih mudah.</p>
+            </div>
+            <button class="button button-primary" type="button" data-view-link="income"><span aria-hidden="true">＋</span> Catat Transaksi</button>
+          </div>
+
+          <div class="summary-grid dashboard-summary-grid">
+            <article class="summary-card income-card">
+              <div class="card-top"><span class="card-label">Total Pemasukan</span><span class="metric-icon income-icon" aria-hidden="true">↙</span></div>
+              <p class="metric-value" id="dashboard-income">Rp0</p>
+              <p class="metric-foot">Akumulasi seluruh pemasukan</p>
+            </article>
+            <article class="summary-card expense-card">
+              <div class="card-top"><span class="card-label">Total Pengeluaran</span><span class="metric-icon expense-icon" aria-hidden="true">↗</span></div>
+              <p class="metric-value" id="dashboard-expense">Rp0</p>
+              <p class="metric-foot">Akumulasi seluruh pengeluaran</p>
+            </article>
+            <article class="summary-card profit-card">
+              <div class="card-top"><span class="card-label">Perkiraan Keuntungan</span><span class="metric-icon profit-icon" aria-hidden="true">✦</span></div>
+              <p class="metric-value" id="dashboard-profit">Rp0</p>
+              <p class="metric-foot" id="dashboard-profit-note">Pemasukan dikurangi pengeluaran</p>
+            </article>
+            <article class="summary-card count-card">
+              <div class="card-top"><span class="card-label">Jumlah Transaksi</span><span class="metric-icon count-icon" aria-hidden="true">▤</span></div>
+              <p class="metric-value" id="dashboard-count">0 transaksi</p>
+              <p class="metric-foot">Seluruh transaksi yang tercatat</p>
+            </article>
+          </div>
+
+          <div class="content-card">
+            <div class="section-heading">
+              <div><h2>Transaksi Terbaru</h2><p>Ringkasan aktivitas keuangan usaha Anda</p></div>
+              <button class="text-button" type="button" data-view-link="history">Lihat semua <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th class="align-right">Nominal</th></tr></thead>
+                <tbody id="recent-transactions"></tbody>
+              </table>
+              <div class="empty-state hidden" id="recent-empty"><span aria-hidden="true">▤</span><strong>Belum ada transaksi</strong><p>Transaksi yang Anda catat akan muncul di sini.</p></div>
+            </div>
+          </div>
+          <p class="disclaimer">Perkiraan keuntungan dihitung dari transaksi yang dicatat, bukan laporan laba akuntansi lengkap.</p>
+        </section>
+
+        <section class="view" id="view-income" aria-labelledby="income-title">
+          <div class="page-heading"><p class="eyebrow">CATAT UANG MASUK</p><h1 id="income-title">Tambah Pemasukan</h1><p class="subtitle">Catat setiap pendapatan yang diterima usaha Anda.</p></div>
+          <form class="form-card" id="income-form" novalidate>
+            <div class="form-intro"><span class="form-icon income-icon" aria-hidden="true">↙</span><div><h2>Detail Pemasukan</h2><p>Isi informasi transaksi dengan lengkap.</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Tanggal transaksi <b>*</b></span><input type="date" name="date" required></label>
+              <label class="field"><span>Nominal pemasukan <b>*</b></span><div class="input-prefix"><span>Rp</span><input type="number" name="amount" min="1" step="1" placeholder="Contoh: 150000" required></div><small>Masukkan nominal dalam angka, tanpa titik atau koma.</small></label>
+              <label class="field field-full"><span>Keterangan transaksi <b>*</b></span><input type="text" name="description" maxlength="120" placeholder="Contoh: Penjualan nasi box" required></label>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Simpan Pemasukan <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div class="hint-card"><span aria-hidden="true">ⓘ</span><p>Pastikan transaksi dicatat sesuai tanggal dan nominal yang sebenarnya agar rekap keuangan tetap akurat.</p></div>
+        </section>
+
+        <section class="view" id="view-expense" aria-labelledby="expense-title">
+          <div class="page-heading"><p class="eyebrow">CATAT UANG KELUAR</p><h1 id="expense-title">Tambah Pengeluaran</h1><p class="subtitle">Catat biaya operasional dan pengeluaran usaha Anda.</p></div>
+          <form class="form-card" id="expense-form" novalidate>
+            <div class="form-intro"><span class="form-icon expense-icon" aria-hidden="true">↗</span><div><h2>Detail Pengeluaran</h2><p>Isi informasi transaksi dengan lengkap.</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Tanggal transaksi <b>*</b></span><input type="date" name="date" required></label>
+              <label class="field"><span>Nominal pengeluaran <b>*</b></span><div class="input-prefix"><span>Rp</span><input type="number" name="amount" min="1" step="1" placeholder="Contoh: 75000" required></div><small>Masukkan nominal dalam angka, tanpa titik atau koma.</small></label>
+              <label class="field field-full"><span>Keterangan pengeluaran <b>*</b></span><input type="text" name="description" maxlength="120" placeholder="Contoh: Belanja bahan baku" required></label>
+            </div>
+            <div class="form-actions"><button class="button button-primary" type="submit">Simpan Pengeluaran <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div class="hint-card"><span aria-hidden="true">ⓘ</span><p>Pengeluaran yang dicatat akan langsung mengurangi perkiraan keuntungan pada dashboard.</p></div>
+        </section>
+
+        <section class="view" id="view-history" aria-labelledby="history-title">
+          <div class="page-heading"><p class="eyebrow">CATATAN USAHA</p><h1 id="history-title">Riwayat Transaksi</h1><p class="subtitle">Cari, periksa, dan kelola semua transaksi usaha Anda.</p></div>
+          <div class="content-card history-card">
+            <div class="filters-row">
+              <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" id="search-input" placeholder="Cari keterangan transaksi..." aria-label="Cari keterangan transaksi"></label>
+              <label class="select-field"><span class="sr-only">Filter jenis transaksi</span><select id="type-filter"><option value="all">Semua jenis</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>No.</th><th>Tanggal</th><th>Jenis transaksi</th><th>Keterangan</th><th class="align-right">Nominal</th><th class="align-center">Aksi</th></tr></thead>
+                <tbody id="history-transactions"></tbody>
+              </table>
+              <div class="empty-state hidden" id="history-empty"><span aria-hidden="true">⌕</span><strong>Tidak ada transaksi ditemukan</strong><p>Coba ubah pencarian atau filter transaksi Anda.</p></div>
+            </div>
+            <div class="table-footer"><span id="transaction-count">0 transaksi</span><span>Urutan: tanggal terbaru</span></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-reports" aria-labelledby="reports-title">
+          <div class="page-heading"><p class="eyebrow">RINGKASAN KEUANGAN</p><h1 id="reports-title">Rekap Keuangan</h1><p class="subtitle">Pantau pemasukan, pengeluaran, dan hasil usaha pada periode tertentu.</p></div>
+          <div class="report-filter">
+            <div><strong>Periode rekap</strong><span>Pilih rentang waktu yang ingin dilihat</span></div>
+            <label class="select-field"><span class="sr-only">Pilih periode rekap</span><select id="period-filter"><option value="all">Semua periode</option><option value="today">Hari ini</option><option value="month">Bulan ini</option><option value="year">Tahun ini</option></select></label>
+          </div>
+          <div class="summary-grid report-grid">
+            <article class="summary-card income-card"><div class="card-top"><span class="card-label">Total Pemasukan</span><span class="metric-icon income-icon" aria-hidden="true">↙</span></div><p class="metric-value" id="report-income">Rp0</p><p class="metric-foot">Untuk periode yang dipilih</p></article>
+            <article class="summary-card expense-card"><div class="card-top"><span class="card-label">Total Pengeluaran</span><span class="metric-icon expense-icon" aria-hidden="true">↗</span></div><p class="metric-value" id="report-expense">Rp0</p><p class="metric-foot">Untuk periode yang dipilih</p></article>
+            <article class="summary-card profit-card"><div class="card-top"><span class="card-label">Perkiraan Keuntungan</span><span class="metric-icon profit-icon" aria-hidden="true">✦</span></div><p class="metric-value" id="report-profit">Rp0</p><p class="metric-foot" id="report-profit-note">Pemasukan dikurangi pengeluaran</p></article>
+          </div>
+          <div class="report-detail content-card">
+            <span class="report-detail-icon" aria-hidden="true">▥</span>
+            <div><h2 id="report-period-title">Rekap semua periode</h2><p id="report-detail-text">Perhitungan berdasarkan seluruh transaksi yang tersimpan.</p></div>
+            <span class="report-transactions" id="report-count">0 transaksi</span>
+          </div>
+          <p class="disclaimer">Perkiraan keuntungan merupakan selisih pemasukan dan pengeluaran berdasarkan transaksi yang dicatat, bukan laporan laba akuntansi lengkap.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <div class="dialog-heading"><div><p class="eyebrow">KELOLA TRANSAKSI</p><h2 id="edit-title">Edit Transaksi</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Tutup">×</button></div>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field"><span>Jenis transaksi <b>*</b></span><select name="type" required><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
+        <label class="field"><span>Tanggal transaksi <b>*</b></span><input type="date" name="date" required></label>
+        <label class="field field-full"><span>Nominal <b>*</b></span><div class="input-prefix"><span>Rp</span><input type="number" name="amount" min="1" step="1" required></div></label>
+        <label class="field field-full"><span>Keterangan <b>*</b></span><input type="text" name="description" maxlength="120" required></label>
+      </div>
+      <div class="form-actions"><button class="button button-secondary" type="button" id="cancel-edit">Batal</button><button class="button button-primary" type="submit">Simpan Perubahan</button></div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
